@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Temas — todas as cores do site vêm destas variáveis.
+   O tema ativo é definido em data-theme no <html>
+   (verde-folha, areia, azul ou contraste) pelo painel de acessibilidade.
+   ============================================================ */
+:root,
+[data-theme="folha"] {
+  color-scheme: light;
+  --bg-1: #eef4ea;
+  --bg-2: #d8e5cf;
+  --blob-1: #a9cc96;
+  --blob-2: #f1d9ad;
+  --blob-3: #e6b49b;
+  --ink: #1a2a20;
+  --ink-2: #3f5148;
+  --ink-3: #4f6056;
+  --accent: #2d6a4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #d3e6d6;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-forte: rgba(255, 255, 255, 0.74);
+  --glass-hover: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --tag-bg: rgba(255, 255, 255, 0.62);
+  --tag-borda: rgba(26, 42, 32, 0.12);
+  --hover-suave: rgba(26, 42, 32, 0.06);
+  --alerta: #8f4319;
+  --alerta-soft: #f6e1d0;
+  --ring: #2d6a4b;
+  --shadow: 0 20px 44px -28px rgba(26, 42, 32, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --noise-opacity: 0.28;
+  --noise-blend: multiply;
+}
+
+[data-theme="areia"] {
+  color-scheme: light;
+  --bg-1: #f5eee3;
+  --bg-2: #e8dcc8;
+  --blob-1: #e6c49a;
+  --blob-2: #c6d4b4;
+  --blob-3: #d9a88e;
+  --ink: #2a221c;
+  --ink-2: #5a4a3f;
+  --ink-3: #64544a;
+  --accent: #9a5a33;
+  --accent-ink: #ffffff;
+  --accent-soft: #ecdccb;
+  --glass: rgba(255, 252, 247, 0.55);
+  --glass-forte: rgba(255, 252, 247, 0.78);
+  --glass-hover: rgba(255, 252, 247, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --tag-bg: rgba(255, 255, 255, 0.6);
+  --tag-borda: rgba(42, 34, 28, 0.14);
+  --hover-suave: rgba(42, 34, 28, 0.06);
+  --alerta: #8f4319;
+  --alerta-soft: #f6e1d0;
+  --ring: #9a5a33;
+  --shadow: 0 20px 44px -28px rgba(42, 34, 28, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --noise-opacity: 0.28;
+  --noise-blend: multiply;
+}
+
+[data-theme="azul"] {
+  color-scheme: light;
+  --bg-1: #e6eef3;
+  --bg-2: #cfdfe9;
+  --blob-1: #a7c3d7;
+  --blob-2: #e9dfc6;
+  --blob-3: #b5cfd0;
+  --ink: #152630;
+  --ink-2: #3b4d58;
+  --ink-3: #4a5b65;
+  --accent: #24587a;
+  --accent-ink: #ffffff;
+  --accent-soft: #d2e2ee;
+  --glass: rgba(255, 255, 255, 0.56);
+  --glass-forte: rgba(255, 255, 255, 0.78);
+  --glass-hover: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --tag-bg: rgba(255, 255, 255, 0.62);
+  --tag-borda: rgba(21, 38, 48, 0.14);
+  --hover-suave: rgba(21, 38, 48, 0.06);
+  --alerta: #8f4319;
+  --alerta-soft: #f6e1d0;
+  --ring: #24587a;
+  --shadow: 0 20px 44px -28px rgba(21, 38, 48, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --noise-opacity: 0.28;
+  --noise-blend: multiply;
+}
+
+[data-theme="contraste"] {
+  color-scheme: dark;
+  --bg-1: #0e1310;
+  --bg-2: #0e1310;
+  --blob-1: #0e1310;
+  --blob-2: #0e1310;
+  --blob-3: #0e1310;
+  --ink: #ffffff;
+  --ink-2: #f0f4f1;
+  --ink-3: #e0e6e2;
+  --accent: #ffd166;
+  --accent-ink: #0e1310;
+  --accent-soft: #3a3320;
+  --glass: rgba(14, 19, 16, 0.94);
+  --glass-forte: rgba(14, 19, 16, 0.98);
+  --glass-hover: rgba(40, 50, 45, 0.95);
+  --glass-border: #ffffff;
+  --tag-bg: #0e1310;
+  --tag-borda: #ffffff;
+  --hover-suave: rgba(255, 255, 255, 0.14);
+  --alerta: #ffb088;
+  --alerta-soft: #4a2a17;
+  --ring: #ffd166;
+  --shadow: none;
+  --noise-opacity: 0.1;
+  --noise-blend: screen;
+}
+
+/* ============================================================
+   Tokens expostos como utilitários do Tailwind
+   (bg-primaria, text-ink-2, rounded-card, shadow-card, font-display…)
+   ============================================================ */
+@theme inline {
+  --color-fundo: var(--bg-1);
+  --color-fundo-2: var(--bg-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-primaria: var(--accent);
+  --color-primaria-ink: var(--accent-ink);
+  --color-primaria-suave: var(--accent-soft);
+  --color-alerta: var(--alerta);
+  --color-alerta-suave: var(--alerta-soft);
+  --color-vidro-borda: var(--glass-border);
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --radius-card: 1.25rem;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa a altura do cabeçalho fixo ao rolar até uma âncora */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg-1);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Foco visível em todos os elementos interativos */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-3) transparent;
+  }
+
+  /* O campo de busca tem o próprio botão de limpar */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Alto contraste: vidro vira superfície sólida com borda espessa */
+  [data-theme="contraste"] .glass,
+  [data-theme="contraste"] .glass-forte {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-width: 2px;
+  }
+
+  [data-theme="contraste"] .blob {
+    display: none;
+  }
+}
+
+@layer components {
+  /* ---------- Cenário de fundo: gradiente + manchas suaves + grão ---------- */
+  .fundo-cenario {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  }
+
+  .fundo-cenario::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(42% 38% at 12% 16%, var(--blob-1) 0%, transparent 70%),
+      radial-gradient(34% 32% at 88% 10%, var(--blob-2) 0%, transparent 70%),
+      radial-gradient(40% 40% at 72% 90%, var(--blob-3) 0%, transparent 70%),
+      radial-gradient(30% 30% at 18% 86%, var(--blob-1) 0%, transparent 70%);
+    filter: blur(40px);
+    opacity: 0.85;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.75;
+    animation: flutuar 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .granulado {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--noise-opacity);
+    mix-blend-mode: var(--noise-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* ---------- Vidro (glassmorphism) ---------- */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+  }
+
+  .glass-forte {
+    background: var(--glass-forte);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  /* ---------- Animações ---------- */
+  .animar {
+    animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .anim-1 { animation-delay: 0.07s; }
+  .anim-2 { animation-delay: 0.14s; }
+  .anim-3 { animation-delay: 0.21s; }
+  .anim-4 { animation-delay: 0.3s; }
+
+  /* ---------- Conteúdo dos artigos ---------- */
+  .prosa {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .prosa p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prosa h2 {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 2.25rem 0 0.75rem;
+  }
+
+  .prosa ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .prosa li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+
+  .prosa li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+
+  .prosa strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .dica {
+    display: flex;
+    gap: 1rem;
+    border-radius: 1rem;
+    padding: 1.1rem 1.3rem;
+    background: color-mix(in oklab, var(--accent-soft) 70%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+    color: var(--ink);
+    margin: 1.5rem 0 2rem;
+  }
+
+  .dica svg {
+    flex-shrink: 0;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+
+  .dica strong {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .dica p {
+    margin: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flutuar {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+/* Respeita a preferência do sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Respeita a preferência escolhida no painel de acessibilidade */
+[data-movimento="reduzido"] *,
+[data-movimento="reduzido"] *::before,
+[data-movimento="reduzido"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
