@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="folha" data-movimento="normal">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Floricultura Pera Rio · Mudas de horta, forrações e ervas aromáticas | Itaúna – MG</title>
+  <meta name="description"
+    content="Blog da Floricultura Pera Rio (Avenida São João, 4406 – Centro, Itaúna – MG): dicas práticas de plantio de mudas de horta, forrações e ervas aromáticas para vasos, quintais e apartamentos." />
+  <meta name="author" content="Floricultura Pera Rio" />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#eef4ea" />
+
+  <!--
+      Tags de segurança
+      - Content-Security-Policy: restringe de onde o navegador pode carregar scripts, estilos, fontes, imagens e quadros.
+      - X-Content-Type-Options e Referrer: impedem que o navegador "adivinhe" tipos de arquivo e limitam o referrer.
+      Observação: em produção, repita estes cabeçalhos na resposta do servidor (são mais fortes que a versão <meta>).
+    -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; connect-src 'self' https: ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https:;" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Floricultura Pera Rio" />
+  <meta property="og:title"
+    content="Floricultura Pera Rio · Mudas de horta, forrações e ervas aromáticas | Itaúna – MG" />
+  <meta property="og:description"
+    content="Dicas de plantio de mudas de horta, forrações e ervas aromáticas. Avenida São João, 4406 – Centro, Itaúna – MG." />
+
+  <!-- Tipografia com fallback: se a fonte não carregar, Georgia entra no lugar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Aplica as preferências de acessibilidade salvas antes da primeira pintura -->
+  <script>
+    (function () {
+      try {
+        var salvas = JSON.parse(localStorage.getItem("perario-preferencias") || "null");
+        if (!salvas) return;
+        var raiz = document.documentElement;
+        var temas = ["folha", "areia", "azul", "contraste"];
+        if (temas.indexOf(salvas.tema) !== -1) raiz.dataset.tema = salvas.tema;
+        if (salvas.reduzirMovimento === true) raiz.dataset.movimento = "reduzido";
+        var fonte = Number(salvas.fonte);
+        if ([87.5, 100, 112.5, 125].indexOf(fonte) !== -1) raiz.style.fontSize = fonte + "%";
+      } catch (erro) {
+        /* armazenamento indisponível: mantém os padrões */
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <noscript>
+    <p style="font-family: Georgia, serif; padding: 2rem; text-align: center">
+      Ative o JavaScript para navegar pelo blog da Floricultura Pera Rio.
+    </p>
+  </noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
