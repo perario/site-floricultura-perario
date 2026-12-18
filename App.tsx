@@ -6,7 +6,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Filtros } from "@/components/Filtros";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
+
 import { Newsletter } from "@/components/Newsletter";
 import { PostCard, PostDestaque } from "@/components/PostCard";
 import { Visite } from "@/components/Visite";
