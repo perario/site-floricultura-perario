@@ -253,7 +253,7 @@ export default function App() {
           )
         ) : (
           <>
-            <Hero />
+            
             <Categorias />
             {destaque && !categoria && !busca.trim() && <PostDestaque post={destaque} />}
             <SecaoArtigos
